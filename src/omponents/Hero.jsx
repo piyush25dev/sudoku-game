@@ -238,28 +238,87 @@ export default function Hero() {
         )}
       </Box>
 
-      <Box sx={{ display: "flex", justifyContent: "center" }}>
-        <Box sx={{ border: "2px solid #333", display: "inline-block", p: 1, background: "#fafafa", borderRadius: 2 }}>
-          {board.map((row, r,) => (
-            <Box key={r} sx={{ display: "flex", borderBottom: r % 3 === 2 && r !== 8 ? "2px solid #333" : "0px solid #ccc" }}>
+      {isComplete ? (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            height: "300px",
+          }}
+        >
+          <Typography
+            variant="h4"
+            color="success.main"
+            sx={{ fontWeight: "bold", textAlign: "center" }}
+          >
+            🎉 Congratulations! 🎉
+            <br />
+            You solved the Sudoku!
+          </Typography>
+        </Box>
+      ) : (
+        <Box sx={{ display: "flex", justifyContent: "center" }}>
+          <Box
+            sx={{
+              border: "2px solid #333",
+              display: "inline-block",
+              p: 1,
+              background: "#fafafa",
+              borderRadius: 2,
+            }}
+          >
+            {board.map((row, r) => (
+            <Box
+              key={r}
+              sx={{
+                display: "flex",
+                borderBottom:
+                  r % 3 === 2 && r !== 8 ? "2px solid #333" : "0px solid #ccc",
+              }}
+            >
               {row.map((cell, c) => {
                 const given = SAMPLE_PUZZLES[difficultyIndex][r][c] !== 0;
                 const isInvalid = invalidCells.has(`${r}-${c}`);
                 return (
-                  <Box key={`${r}-${c}`} sx={{ p: {xs: 0.2, sm: 0.4, md: 0.6}, borderRight: c % 3 === 2 && c !== 8 ? "2px solid #333" : "0px solid #ccc" }}>
+                  <Box
+                    key={`${r}-${c}`}
+                    sx={{
+                      p: { xs: 0.2, sm: 0.4, md: 0.6 },
+                      borderRight:
+                        c % 3 === 2 && c !== 8
+                          ? "2px solid #333"
+                          : "0px solid #ccc",
+                    }}
+                  >
                     <TextField
                       value={cell === 0 ? "" : cell}
-                      onChange={(e) => handleChange(r, c, e.target.value.replace(/[^0-9]/g, ""))}
-                      inputProps={{ maxLength: 1, style: { textAlign: "center", width: 36 } }}
+                      onChange={(e) =>
+                        handleChange(
+                          r,
+                          c,
+                          e.target.value.replace(/[^0-9]/g, ""),
+                        )
+                      }
+                      inputProps={{
+                        maxLength: 1,
+                        style: { textAlign: "center", width: 36 },
+                      }}
                       size="small"
                       disabled={given}
                       error={isInvalid}
                       helperText={isInvalid ? "Conflict" : ""}
-                      FormHelperTextProps={{ sx: { fontSize: 10, margin: 0, lineHeight: 1.2 } }}
+                      FormHelperTextProps={{
+                        sx: { fontSize: 10, margin: 0, lineHeight: 1.2 },
+                      }}
                       sx={{
                         background: given ? "#e0e0e0" : "white",
-                        width: '100%',
-                        '& .MuiInputBase-input': { textAlign: 'center', padding: {xs: 0, sm: 1, md: 3}, height: '100%' },
+                        width: "100%",
+                        "& .MuiInputBase-input": {
+                          textAlign: "center",
+                          padding: { xs: 0, sm: 1, md: 3 },
+                          height: "100%",
+                        },
                       }}
                     />
                   </Box>
@@ -267,8 +326,9 @@ export default function Hero() {
               })}
             </Box>
           ))}
+          </Box>
         </Box>
-      </Box>
+      )}
     </Box>
   );
 }
