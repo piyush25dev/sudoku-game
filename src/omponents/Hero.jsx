@@ -246,7 +246,7 @@ export default function Hero() {
                 const given = SAMPLE_PUZZLES[difficultyIndex][r][c] !== 0;
                 const isInvalid = invalidCells.has(`${r}-${c}`);
                 return (
-                  <Box key={`${r}-${c}`} sx={{ p: {xs: 0.2, sm: 0.4, md: 0.6} }}>
+                  <Box key={`${r}-${c}`} sx={{ p: {xs: 0.2, sm: 0.4, md: 0.6}, borderRight: c % 3 === 2 && c !== 8 ? "2px solid #333" : "0px solid #ccc" }}>
                     <TextField
                       value={cell === 0 ? "" : cell}
                       onChange={(e) => handleChange(r, c, e.target.value.replace(/[^0-9]/g, ""))}
